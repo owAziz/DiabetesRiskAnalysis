@@ -335,7 +335,7 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 **Acceptance criteria:**
 
-- [ ] `notebooks/03_error_analysis.ipynb` reads predictions written by the training code
+- [ ] `notebooks/05_error_analysis.ipynb` reads predictions written by the training code
 - [ ] `reports/error_analysis.md` names the slices with the weakest recall
 - [ ] Figures for those slices are saved under `reports/figures/`
 - [ ] The error review uses the saved predictions for the chosen model
@@ -349,7 +349,7 @@ Any teammate can take the next task whose dependencies are done. One owner per t
 
 **Files likely touched:**
 
-- `notebooks/03_error_analysis.ipynb`
+- `notebooks/05_error_analysis.ipynb`
 - `reports/error_analysis.md`
 - `reports/figures/`
 

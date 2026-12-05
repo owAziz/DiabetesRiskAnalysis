@@ -1,0 +1,18 @@
+# Libraries the project imports, pinned to the versions tested with Python 3.12.
+# Install with: pip install -r requirements.txt
+
+# Data and modeling (src/diabetes_risk, notebooks)
+pandas==3.1.2
+numpy==2.5.5
+pyarrow==26.0.1          # reads and writes the .parquet thin table
+scikit-learn==1.9.1
+joblib==1.6.0            # saves and loads the trained models
+matplotlib==3.11.2       # notebook figures
+
+# Web interface (app.py)
+streamlit==1.68.0
+altair==6.3.0
+
+# Notebooks and tests
+ipykernel==7.4.0         # runs the notebooks; provides IPython.display
+pytest==9.2.0
