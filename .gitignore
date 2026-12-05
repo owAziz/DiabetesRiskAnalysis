@@ -5,6 +5,8 @@ data/raw/*
 !data/raw/.gitkeep
 models/*
 !models/.gitkeep
+# The deployed app loads this file with joblib. The other models stay local.
+!models/random_forest.joblib
 
 __pycache__/
 *.py[cod]

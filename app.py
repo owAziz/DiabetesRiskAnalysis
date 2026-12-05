@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from diabetes_risk.describe import (  # noqa: E402
     AGE_BANDS, AGE_LABELS, BMI_BANDS, BMI_LABELS, CLASS_ORDER, build_clean_table, weighted_distribution,
 )
+from diabetes_risk.serve import load_model, predict_scores  # noqa: E402
 
 # Option values are what the model was trained on (src/diabetes_risk/clean.py).
 # Labels for each language live in TEXT below.
@@ -184,9 +185,14 @@ PALETTE = {
 }
 
 
+@st.cache_resource
+def cached_model():
+    return load_model()
+
+
 def predict(inputs):
-    """Placeholder until the model part is ready. Returns fixed probabilities."""
-    return {"no_diabetes": 0.62, "prediabetes": 0.08, "diabetes": 0.30}
+    """Score one answer set with the saved random forest (models/random_forest.joblib)."""
+    return predict_scores(inputs, cached_model())
 
 
 @st.cache_data

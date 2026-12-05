@@ -2,7 +2,9 @@
 
 **Question:** How do age, height, weight, BMI, and physical activity relate to self-reported diabetes status (no diabetes, prediabetes, or diabetes), and what type of diabetes do people with diabetes report?
 
-**Live app:** _link to be added after deployment_. To run the app on your own machine, see [Run it locally](#run-it-locally).
+**Live app:** _link to be added after deployment_. To run the app on your own machine, see [Run it locally](#run-it-locally). A backup recording of the working page is in [demo/backup-demo.webm](demo/backup-demo.webm).
+
+The page scores each answer with the saved random forest in `models/random_forest.joblib`. It does not retrain when someone presses Estimate.
 
 The app does not diagnose diabetes. Every answer comes from a phone survey, and no blood test checks it.
 
@@ -50,14 +52,17 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Train the three models. This writes models/*.joblib and the validation predictions.
-PYTHONPATH=src python -m diabetes_risk.train
-
-# Open the app in the browser
+# Open the app in the browser. The chosen model is already in the repo.
 streamlit run app.py
 ```
 
-Run the tests with `python -m pytest`.
+Run the tests with `python -m pytest`. That includes a check that the page's scores match `models/random_forest.joblib` on validation rows.
+
+To rebuild all three models, the validation predictions, and the comparison report:
+
+```bash
+PYTHONPATH=src python -m diabetes_risk.train
+```
 
 The 40,000-row tables in `data/processed/` are already in git, so the steps above do not need the raw CDC file. To rebuild everything from the raw file, put `LLCP2024.XPT` (about 1 GB) in `data/raw/` and run:
 
@@ -91,7 +96,7 @@ Shared code lives in `src/diabetes_risk/`. Notebooks are for exploration and cal
 | `notebooks/` | The notebooks listed above |
 | `data/raw/` | The CDC file, unchanged. Git ignores this folder because the file is about 1 GB. |
 | `data/processed/` | The 40,000-row tables and the frozen split. These files are in git. |
-| `models/` | Trained models. Git ignores this folder. Running the training step creates them. |
+| `models/` | Trained models. Git keeps `random_forest.joblib` for the app and ignores the rest. |
 | `reports/` | The contract, result tables, and figures |
 | `tests/` | Tests for the shared code |
 
