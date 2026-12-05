@@ -12,3 +12,11 @@ data/raw/LLCP2024.XPT
 
 # Local slideshow. Keep it off GitHub.
 slides/
+
+# Local virtual environment
+.venv/
+
+# Written by `python -m diabetes_risk.train`. Rebuild them instead of committing.
+data/processed/training_row_ids.csv
+data/processed/validation_predictions_*.csv
+reports/model_input_missingness.csv
